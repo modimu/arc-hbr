@@ -1,0 +1,26 @@
+{
+  "name": "Калькулятор ARC-HBR и ишемического риска (МЗ РБ № 44)",
+  "short_name": "ARC-HBR РБ 44",
+  "description": "Оценка геморрагического (ARC-HBR) и ишемического рисков при ОКС согласно Постановлению МЗ РБ от 28.04.2026 № 44 и рекомендациям ESC",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f6",
+  "theme_color": "#1e40af",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

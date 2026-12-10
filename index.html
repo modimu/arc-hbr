@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e40af">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ARC-HBR РБ 44">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <title>Калькулятор ARC-HBR и ишемического риска (МЗ РБ № 44 от 28.04.2026)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      line-height: 1.45;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto 30px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 1px solid #e5e7eb;
+    }
+    .header {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .header h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #111827;
+    }
+    .header p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #4b5563;
+    }
+    .strategy-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .strategy-box strong {
+      display: block;
+      font-size: 13.5px;
+      color: #1e40af;
+      margin-bottom: 8px;
+    }
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      background: #ffffff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+    }
+    .extra-flag-box {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #93c5fd;
+    }
+    .extra-flag-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      cursor: pointer;
+    }
+    .section-divider {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #4b5563;
+      margin: 18px 0 8px;
+    }
+    details {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    summary {
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f9fafb;
+      gap: 10px;
+    }
+    .summary-major { color: #b91c1c; border-left: 4px solid #dc2626; }
+    .summary-minor { color: #b45309; border-left: 4px solid #f59e0b; }
+    .summary-isch-high { color: #1d4ed8; border-left: 4px solid #2563eb; }
+    .summary-isch-mod  { color: #0369a1; border-left: 4px solid #0284c7; }
+    .cnt-pill {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #e5e7eb;
+      color: #374151;
+      white-space: nowrap;
+    }
+    .list-wrap { padding: 8px 14px 12px; }
+    .sub-hint {
+      font-size: 12.5px;
+      color: #4b5563;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border-left: 3px solid #94a3b8;
+    }
+    .help-details {
+      margin-bottom: 10px;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      background: #f0f9ff;
+    }
+    .help-summary {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e40af;
+      background: #f0f9ff;
+      cursor: pointer;
+    }
+    .help-content {
+      padding: 6px 14px 10px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+    .help-content ul {
+      margin: 4px 0 6px;
+      padding-left: 18px;
+    }
+    .chk-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .chk-label:last-child { border-bottom: none; }
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      margin-top: 2px;
+      accent-color: #2563eb;
+    }
+    .result-card {
+      margin-top: 20px;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .b-hbr-low { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .b-hbr-border { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .b-hbr-high { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .b-isch-low { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+    .b-isch-mod { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .b-isch-high { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .rec-box h4 {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .rec-box ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .rec-box li { margin-bottom: 8px; }
+    .alert-conflict {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #7f1d1d;
+      margin-bottom: 12px;
+      border-radius: 0 8px 8px 0;
+    }
+    .alert-synergy {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+      border-radius: 0 8px 8px 0;
+    }
+    .note-box {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #78350f;
+      margin-top: 10px;
+      border-radius: 0 6px 6px 0;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-reset {
+      padding: 10px 18px;
+      background: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: #cbd5e1; }
+    .footer {
+      max-width: 860px;
+      margin: 0 auto 20px;
+      text-align: right;
+      font-size: 12.5px;
+      color: #6b7280;
+    }
+    .footer a {
+      color: #1e40af;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h2>Оценка геморрагического (ARC-HBR) и ишемического рисков</h2>
+    <p>Постановление Министерства здравоохранения Республики Беларусь от 28.04.2026 № 44 «Диагностика и лечение острых форм ишемической болезни сердца (взрослое население)» и рекомендации ESC</p>
+  </div>
+
+  <div class="strategy-box">
+    <strong>1. Стратегия ведения пациента с ОКС:</strong>
+    <div class="radio-group">
+      <label class="radio-label"><input type="radio" name="strategy" value="pci" checked onchange="calculateAll()"> Инвазивная стратегия (выполнено ЧКВ)</label>
+      <label class="radio-label"><input type="radio" name="strategy" value="cons" onchange="calculateAll()"> Консервативная стратегия (без ЧКВ)</label>
+    </div>
+    <div class="extra-flag-box">
+      <label class="extra-flag-label"><input type="checkbox" id="tia-flag"> Транзиторная ишемическая атака (ТИА) или инсульт в анамнезе</label>
+    </div>
+  </div>
+
+  <div class="section-divider">2. Шкала риска кровотечений ARC-HBR (Приложение 2, Пост. МЗ РБ № 44)</div>
+
+  <!-- БОЛЬШИЕ КРИТЕРИИ ARC-HBR -->
+  <details>
+    <summary class="summary-major">
+      <span>Большие критерии ARC-HBR (достаточно ≥ 1)</span>
+      <span class="cnt-pill" id="cnt-major">Выбрано: 0</span>
+    </summary>
+    <div class="list-wrap">
+      <label class="chk-label"><input type="checkbox" class="hbr-major" id="oac-flag"> Ожидаемый длительный прием оральных антикоагулянтов (ОАК)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Тяжелая либо терминальная стадии ХБП (расчетная СКФ &lt; 30 мл/мин)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Гемоглобин &lt; 11 г/дл (&lt; 110 г/л)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Спонтанное кровотечение, потребовавшее госпитализации и (или) переливания крови в течение последних 6 мес., или в любое время, если оно повторяется</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Умеренная или тяжелая тромбоцитопения до проведения ЧКВ (тромбоциты &lt; 100 × 10⁹/л)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Хронический геморрагический диатез</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Цирроз печени с портальной гипертензией</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Активное злокачественное заболевание в течение последних 12 мес. (за исключением рака кожи, кроме меланомы)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Предшествующее спонтанное внутричерепное кровоизлияние (в любое время)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Предшествующее травматическое внутричерепное кровоизлияние в течение последних 12 месяцев</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Наличие артериовенозной мальформации головного мозга</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major" id="stroke-6m"> Умеренный или тяжелый ишемический инсульт в течение последних 6 месяцев</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Недавнее большое хирургическое вмешательство или серьезная травма в течение 30 дней до процедуры ЧКВ</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-major"> Не терпящее отлагательств большое хирургическое вмешательство у пациента, принимающего ДАТТ</label>
+    </div>
+  </details>
+
+  <!-- МАЛЫЕ КРИТЕРИИ ARC-HBR -->
+  <details>
+    <summary class="summary-minor">
+      <span>Малые критерии ARC-HBR (необходимо ≥ 2)</span>
+      <span class="cnt-pill" id="cnt-minor">Выбрано: 0</span>
+    </summary>
+    <div class="list-wrap">
+      <label class="chk-label"><input type="checkbox" class="hbr-minor"> Возраст &gt; 75 лет</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-minor"> Умеренная ХБП (расчетная СКФ 30–59 мл/мин)</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-minor"> Гемоглобин 11–12,9 г/дл (110–129 г/л) у мужчин или 11–11,9 г/дл (110–119 г/л) у женщин</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-minor"> Спонтанное кровотечение, потребовавшее госпитализации и (или) переливания крови в течение последних 12 месяцев, не отвечающее большому критерию</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-minor" id="nsaid-flag"> Хроническое применение пероральных НПВП или кортикостероидов</label>
+      <label class="chk-label"><input type="checkbox" class="hbr-minor" id="stroke-any"> Любой ишемический инсульт, случившийся в любое время, не соответствующий большому критерию</label>
+    </div>
+  </details>
+
+  <div id="isch-wrapper">
+    <div class="section-divider">3. Оценка риска ишемических событий после ЧКВ (Приложение 9, Пост. МЗ РБ № 44)</div>
+
+    <details class="help-details">
+      <summary class="help-summary">Что такое «сложное поражение коронарного русла»? (пояснение)</summary>
+      <div class="help-content">
+        К анатомическим и техническим признакам <strong>сложного ЧКВ</strong> (Прил. 9 Пост. МЗ РБ № 44; ESC) относятся:
+        <ul>
+          <li>Стентирование ствола левой коронарной артерии (ЛКА);</li>
+          <li>Бифуркационное стентирование с имплантацией ≥ 2 стентов;</li>
+          <li>Реканализация и стентирование хронической тотальной окклюзии (ХТО);</li>
+          <li>Стентирование единственной сохранившейся коронарной артерии;</li>
+          <li>Многососудистое стентирование (≥ 3 стентируемых поражений или вмешательство на 3 артериях);</li>
+          <li>Имплантация ≥ 3 стентов или суммарная длина стентов &gt; 60 мм;</li>
+          <li>Стентирование венозных шунтов или выраженный кальциноз с ротационной атерэктомией / литотрипсией.</li>
+        </ul>
+        Если указанных признаков нет — поражение считается <strong>несложным</strong> (используйте блок умеренного риска ниже).
+      </div>
+    </details>
+
+    <details>
+      <summary class="summary-isch-high">
+        <span>Высокий ишемический риск (сложное поражение + ≥ 1 критерия)</span>
+        <span class="cnt-pill" id="cnt-isch-high">Выбрано: 0</span>
+      </summary>
+      <div class="list-wrap">
+        <div class="sub-hint">Отметьте при наличии <strong>сложного поражения коронарного русла</strong> и хотя бы 1 из следующих факторов:</div>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Сахарный диабет, требующий медикаментозной терапии</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Повторный инфаркт миокарда в анамнезе</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Любое многососудистое поражение коронарных артерий</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Мультифокальный атеросклероз (ИБС + заболевание периферических артерий)</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Ранняя (возраст &lt; 45 лет) или быстро прогрессирующая (новое поражение в течение 2 лет) ИБС</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Сопутствующие системные воспалительные заболевания (ВИЧ, СКВ, хронический артрит)</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> ХБП с СКФ 15–59 мл/минуту/1,73 м²</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Тромбоз стента на фоне приема антитромбоцитарной терапии в анамнезе</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Как минимум 3 стентируемых поражения</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Суммарная длина стентов &gt; 60 мм</label>
+        <label class="chk-label"><input type="checkbox" class="isch-high"> Сложная реваскуляризация в анамнезе (ствол ЛКА, бифуркационное стентирование ≥ 2 стентами, хроническая тотальная окклюзия, стентирование единственной сохранившейся артерии)</label>
+      </div>
+    </details>
+
+    <details>
+      <summary class="summary-isch-mod">
+        <span>Умеренный ишемический риск (несложное поражение + ≥ 1 критерия)</span>
+        <span class="cnt-pill" id="cnt-isch-mod">Выбрано: 0</span>
+      </summary>
+      <div class="list-wrap">
+        <div class="sub-hint">Отметьте при <strong>несложном поражении коронарных артерий</strong> и наличии хотя бы 1 из следующих критериев:</div>
+        <label class="chk-label"><input type="checkbox" class="isch-mod"> Сахарный диабет, требующий медикаментозной терапии</label>
+        <label class="chk-label"><input type="checkbox" class="isch-mod"> Повторный инфаркт миокарда в анамнезе</label>
+        <label class="chk-label"><input type="checkbox" class="isch-mod"> Мультифокальный атеросклероз (ИБС + заболевание периферических артерий)</label>
+        <label class="chk-label"><input type="checkbox" class="isch-mod"> ХБП с СКФ 15–59 мл/минуту/1,73 м²</label>
+      </div>
+    </details>
+  </div>
+
+  <div class="result-card">
+    <div class="badge-row" id="badges"></div>
+    <div class="rec-box" id="recommendations"></div>
+    <div class="btn-row">
+      <button type="button" class="btn-reset" onclick="resetAll()">Сбросить все отметки</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Подготовлено Герасимёнком Дмитрием Станиславовичем, Минск, БГМУ | <a href="mailto:modimu@mail.ru">modimu@mail.ru</a>
+</div>
+
+<script>
+  function calculateAll() {
+    const strategy = document.querySelector('input[name="strategy"]:checked').value;
+    const majors = document.querySelectorAll('.hbr-major:checked').length;
+    const minors = document.querySelectorAll('.hbr-minor:checked').length;
+    const ischHighCnt = document.querySelectorAll('.isch-high:checked').length;
+    const ischModCnt = document.querySelectorAll('.isch-mod:checked').length;
+
+    const hasOAC = document.getElementById('oac-flag').checked;
+    const hasNSAID = document.getElementById('nsaid-flag').checked;
+    const hasStroke = document.getElementById('stroke-6m').checked || document.getElementById('stroke-any').checked;
+    const hasTIAOrStrokeFlag = document.getElementById('tia-flag').checked;
+    const hasStrokeOrTIA = hasStroke || hasTIAOrStrokeFlag;
+
+    document.getElementById('cnt-major').textContent = `Выбрано: ${majors}`;
+    document.getElementById('cnt-minor').textContent = `Выбрано: ${minors}`;
+    document.getElementById('cnt-isch-high').textContent = `Выбрано: ${ischHighCnt}`;
+    document.getElementById('cnt-isch-mod').textContent = `Выбрано: ${ischModCnt}`;
+
+    document.getElementById('isch-wrapper').style.display = (strategy === 'pci') ? 'block' : 'none';
+
+    const isHBR = (majors >= 1 || minors >= 2);
+    const isBorderlineHBR = (!isHBR && minors === 1);
+
+    const otherMajors = hasOAC ? (majors - 1) : majors;
+    const hasExtraHBR = (otherMajors >= 1 || minors >= 2);
+
+    let ischLevel = 'low';
+    if (strategy === 'pci') {
+      if (ischHighCnt >= 1) ischLevel = 'high';
+      else if (ischModCnt >= 1) ischLevel = 'mod';
+    }
+
+    // 1. Бейджи статуса
+    let badgesHTML = '';
+    if (isHBR) {
+      badgesHTML += `<span class="badge b-hbr-high">Геморрагический риск: ВЫСОКИЙ (ARC-HBR: Б-${majors}, М-${minors})</span>`;
+    } else if (isBorderlineHBR) {
+      badgesHTML += `<span class="badge b-hbr-border">Геморрагический риск: ПОГРАНИЧНЫЙ (1 малый критерий)</span>`;
+    } else {
+      badgesHTML += `<span class="badge b-hbr-low">Геморрагический риск: СТАНДАРТНЫЙ / НИЗКИЙ</span>`;
+    }
+
+    if (strategy === 'pci') {
+      if (ischLevel === 'high') {
+        badgesHTML += `<span class="badge b-isch-high">Ишемический риск (Прил. 9): ВЫСОКИЙ (${ischHighCnt})</span>`;
+      } else if (ischLevel === 'mod') {
+        badgesHTML += `<span class="badge b-isch-mod">Ишемический риск (Прил. 9): УМЕРЕННЫЙ (${ischModCnt})</span>`;
+      } else {
+        badgesHTML += `<span class="badge b-isch-low">Ишемический риск (Прил. 9): СТАНДАРТНЫЙ</span>`;
+      }
+    }
+    document.getElementById('badges').innerHTML = badgesHTML;
+
+    // 2. Комбинированные рекомендации
+    let recHTML = `<h4>Клиническая тактика с учетом обоих рисков:</h4>`;
+
+    if (strategy === 'pci' && !hasOAC) {
+      if (isHBR && (ischLevel === 'high' || ischLevel === 'mod')) {
+        recHTML += `<div class="alert-conflict"><strong>Конфликт рисков (Высокий HBR + ${ischLevel === 'high' ? 'Высокий' : 'Умеренный'} ишемический риск):</strong> При сочетании обоих рисков приоритет отдается профилактике кровотечений (сокращение ДАТТ через 3–6 мес. или деэскалация через 1 мес. — пп. 41.2, 41.3 Пост. МЗ РБ № 44) с использованием мощного P2Y12-ингибитора в первый месяц для защиты стента от раннего тромбоза. Пролонгация ДАТТ &gt; 12 мес. (п. 41.4) и добавление ривароксабана 2,5 мг (п. 41.7) не показаны из-за HBR.</div>`;
+      } else if (!isHBR && ischLevel === 'high') {
+        recHTML += `<div class="alert-synergy"><strong>Благоприятный профиль для усиления терапии (Низкий HBR + Высокий ишемический риск):</strong> Отсутствие высокого риска кровотечений позволяет безопасно применить продленную или усиленную антитромботическую стратегию (пп. 24.13, 24.22, 31.5, 41.4, 41.7 Пост. МЗ РБ № 44; ESC класс IIa).</div>`;
+      } else if (!isHBR && ischLevel === 'mod') {
+        recHTML += `<div class="alert-synergy"><strong>Профиль умеренного ишемического риска при низком HBR:</strong> Рекомендована стандартная 12-месячная ДАТТ (п. 41.1 Пост. МЗ РБ № 44); усиление терапии возможно индивидуально по рекомендациям ESC.</div>`;
+      }
+    }
+
+    recHTML += `<ul>`;
+
+    if (strategy === 'pci') {
+      recHTML += `<li><strong>Фиксация в документации (пп. 12.4, 15.4 Пост. МЗ РБ № 44):</strong> Оценка по шкале ARC-HBR проводится на <strong>2–3 сутки после ЧКВ</strong> с обязательным внесением результатов в медицинскую карту стационарного пациента.</li>`;
+    }
+
+    // ВЕТКА 1: ПАЦИЕНТ С ПОКАЗАНИЯМИ К ДЛИТЕЛЬНОМУ ПРИЕМУ ОАК
+    if (hasOAC) {
+      if (strategy === 'pci') {
+        if (hasExtraHBR) {
+          recHTML += `<li><strong>Комбинированная терапия с ОАК при наличии дополнительных факторов HBR (пп. 23.8, 24.20, 30.5, 41.8, Прил. 8 Пост. МЗ РБ № 44; ESC):</strong><br>
+            1) <em>Тройная терапия (до 1 недели, 1–7 дней после ЧКВ):</em> ОАК + АСК (75–100 мг/сут) + клопидогрел (75 мг/сут). Тикагрелор и прасугрел <strong>не применяются</strong>.<br>
+            2) <em>Двойная терапия (с 8-го дня до 6 месяцев):</em> ОАК + клопидогрел 75 мг/сут (отмена АСК через 1 неделю).<br>
+            3) <em>Через 6 месяцев после ЧКВ:</em> переход на постоянную <strong>монотерапию ОАК</strong> (отмена клопидогрела).</li>`;
+        } else if (ischLevel === 'high') {
+          recHTML += `<li><strong>Комбинированная терапия с ОАК при высоком ишемическом риске (пп. 23.8, 24.20, 30.5, 41.8, Прил. 8 Пост. МЗ РБ № 44; ESC):</strong><br>
+            1) <em>Тройная терапия (до 1 месяца, не более 30 дней после ЧКВ):</em> ОАК + АСК (75–100 мг/сут) + клопидогрел (75 мг/сут) для защиты от тромбоза стента при сложном ЧКВ. Тикагрелор и прасугрел <strong>не применяются</strong>.<br>
+            2) <em>Двойная терапия (с 1-го до 12 месяцев):</em> ОАК + клопидогрел 75 мг/сут (отмена АСК через 1 мес.).<br>
+            3) <em>Через 12 месяцев после ЧКВ:</em> переход на постоянную <strong>монотерапию ОАК</strong> (отмена клопидогрела).</li>`;
+        } else {
+          recHTML += `<li><strong>Стандартная комбинированная терапия с ОАК после ЧКВ (пп. 23.8, 24.20, 30.5, 41.8, Прил. 8 Пост. МЗ РБ № 44; ESC):</strong><br>
+            1) <em>Тройная терапия (до 1 недели, 1–7 дней после ЧКВ):</em> ОАК + АСК (75–100 мг/сут) + клопидогрел (75 мг/сут). Тикагрелор и прасугрел <strong>не применяются</strong>.<br>
+            2) <em>Двойная терапия (с 8-го дня до 12 месяцев):</em> ОАК + клопидогрел 75 мг/сут (отмена АСК через 1 неделю).<br>
+            3) <em>Через 12 месяцев после ЧКВ:</em> переход на постоянную <strong>монотерапию ОАК</strong> (отмена клопидогрела).</li>`;
+        }
+      } else {
+        recHTML += `<li><strong>Комбинированная терапия с ОАК при консервативном ведении ОКС без ЧКВ (пп. 23.8, 30.5, 41.8, Прил. 8 Пост. МЗ РБ № 44; ESC):</strong><br>
+          1) <em>Стационарный этап (п. 30.5 Пост. МЗ РБ № 44):</em> ОАК + АСК (75–100 мг/сут) + клопидогрел (75 мг/сут). Тикагрелор и прасугрел <strong>не применяются</strong>.<br>
+          2) <em>Амбулаторный этап (п. 41.8, Прил. 8 Пост. МЗ РБ № 44; ESC):</em> двойная терапия <strong>ОАК + клопидогрел 75 мг/сут до 6 месяцев</strong> от события (с отменой АСК после стационарного этапа / 1 недели), далее — постоянная <strong>монотерапия ОАК</strong>.</li>`;
+      }
+    }
+    // ВЕТКА 2: ИНВАЗИВНАЯ СТРАТЕГИЯ (ЧКВ) БЕЗ ОАК
+    else if (strategy === 'pci') {
+      if (isHBR) {
+        recHTML += `<li><strong>Базовый режим — сокращение длительности ДАТТ (п. 41.2 Пост. МЗ РБ № 44):</strong> Отмена ингибитора P2Y12 (тикагрелора, прасугрела или клопидогрела) <strong>через 3–6 месяцев</strong> после ЧКВ с переходом на постоянную монотерапию АСК 75–100 мг/сут.</li>`;
+        recHTML += `<li><strong>Альтернатива (оптимально при сочетании HBR и высокого/умеренного ишемического риска — п. 41.2 Пост. МЗ РБ № 44; ESC):</strong> Ступенчатая <strong>деэскалация через 1 месяц</strong> после ЧКВ — перевод с тикагрелора или прасугрела на клопидогрел:<br>
+          — <em>с тикагрелора:</em> нагрузочная доза клопидогрела <strong>600 мг</strong> однократно через 24 ч после последнего приема тикагрелора, далее 75 мг 1 раз/сут;<br>
+          — <em>с прасугрела:</em> клопидогрел <strong>75 мг</strong> через 24 ч после последнего приема прасугрела, далее 75 мг 1 раз/сут.<br>
+          При отсутствии кровотечений комбинация <em>клопидогрел 75 мг + АСК 75–100 мг</em> продолжается до 12 мес., после чего клопидогрел отменяется.</li>`;
+        recHTML += `<li><strong>При непереносимости / необходимости ранней отмены АСК (п. 41.3 Пост. МЗ РБ № 44):</strong> АСК может быть отменена через <strong>3–6 месяцев</strong> после выписки с продолжением монотерапии ингибитором P2Y12.</li>`;
+      } else {
+        recHTML += `<li><strong>Базовая ДАТТ в течение 12 месяцев (п. 41.1 Пост. МЗ РБ № 44):</strong> АСК 75–100 мг 1 раз/сут + один из ингибиторов P2Y12: <em>тикагрелор 90 мг 2 раза/сут</em>, или <em>прасугрел 10 мг 1 раз/сут</em> (5 мг/сут при возрасте &gt; 75 лет или массе тела &lt; 60 кг), или <em>клопидогрел 75 мг 1 раз/сут</em>, после чего ингибитор P2Y12 отменяется.</li>`;
+
+        if (ischLevel === 'high') {
+          recHTML += `<li><strong>Лабораторный контроль эффективности ДАТТ (пп. 24.13, 31.5 Пост. МЗ РБ № 44):</strong> Через <strong>24 часа после ЧКВ</strong> при наличии критериев высокого ишемического риска (Прил. 9 Пост. МЗ РБ № 44) проводится оценка чувствительности к компонентам ДАТТ; при недостаточном подавлении агрегации на клопидогреле осуществляется замена на прасугрел или тикагрелор.</li>`;
+          recHTML += `<li><strong>Вариант усиления № 1 — Пролонгация ДАТТ (п. 41.4 Пост. МЗ РБ № 44; ESC класс IIa):</strong> При хорошей переносимости первых 12 мес. двойная антитромбоцитарная терапия может быть продлена <strong>до 36 месяцев</strong>.</li>`;
+
+          if (!hasStrokeOrTIA) {
+            recHTML += `<li><strong>Вариант усиления № 2 — Добавление сосудистой дозы ривароксабана (пп. 24.22, 41.7 Пост. МЗ РБ № 44; ESC класс IIa):</strong> Пациентам с ОКС <strong>без инсульта или транзиторной ишемической атаки (ТИА) в анамнезе</strong>, имеющим высокий ишемический риск и низкий риск кровотечений, получающим АСК 75–100 мг + клопидогрел 75 мг, после прекращения парентеральной антикоагуляции рекомендуется рассмотреть дополнительное назначение <strong>ривароксабана 2,5 мг 2 раза/сут</strong> в течение 1 года.</li>`;
+          } else {
+            recHTML += `<li><strong>Ограничение по ривароксабану (п. 41.7 Пост. МЗ РБ № 44; ESC):</strong> Добавление ривароксабана 2,5 мг 2 раза/сут <strong>противопоказано</strong> из-за наличия инсульта или транзиторной ишемической атаки (ТИА) в анамнезе.</li>`;
+          }
+        } else if (ischLevel === 'mod') {
+          recHTML += `<li><strong>Вариант усиления № 1 — Пролонгация ДАТТ (ESC класс IIb; п. 4 Пост. МЗ РБ № 44):</strong> При хорошей переносимости первых 12 мес. двойная антитромбоцитарная терапия может быть индивидуально продлена <strong>до 36 месяцев</strong>.</li>`;
+
+          if (!hasStrokeOrTIA) {
+            recHTML += `<li><strong>Вариант усиления № 2 — Добавление сосудистой дозы ривароксабана (ESC класс IIb; п. 4 Пост. МЗ РБ № 44):</strong> Пациентам с ОКС <strong>без инсульта или транзиторной ишемической атаки (ТИА) в анамнезе</strong>, имеющим умеренный ишемический риск и низкий риск кровотечений, получающим АСК 75–100 мг + клопидогрел 75 мг, после прекращения парентеральной антикоагуляции может быть индивидуально рассмотрено дополнительное назначение <strong>ривароксабана 2,5 мг 2 раза/сут</strong> в течение 1 года.</li>`;
+          } else {
+            recHTML += `<li><strong>Ограничение по ривароксабану (ESC):</strong> Добавление ривароксабана 2,5 мг 2 раза/сут <strong>противопоказано</strong> из-за наличия инсульта или транзиторной ишемической атаки (ТИА) в анамнезе.</li>`;
+          }
+        }
+      }
+    }
+    // ВЕТКА 3: КОНСЕРВАТИВНАЯ СТРАТЕГИЯ (БЕЗ ЧКВ И БЕЗ ОАК)
+    else {
+      if (isHBR) {
+        recHTML += `<li><strong>Сокращенная ДАТТ при консервативном ведении без ОАК (п. 41.6 Пост. МЗ РБ № 44):</strong> Пациентам с ОКС без ЧКВ при наличии высокого риска кровотечений (ARC-HBR) прием ингибитора P2Y12 прекращается <strong>через 1 месяц</strong> с переходом на постоянную монотерапию АСК 75–100 мг/сут.</li>`;
+      } else {
+        recHTML += `<li><strong>Стандартная ДАТТ при консервативном ведении без ОАК (п. 41.5 Пост. МЗ РБ № 44):</strong> АСК 75–100 мг 1 раз/сут + <em>клопидогрел 75 мг 1 раз/сут</em> (или <em>тикагрелор 90 мг 2 раза/сут</em>) в течение <strong>12 месяцев</strong>, после чего ингибитор P2Y12 отменяется (далее — монотерапия АСК).</li>`;
+      }
+    }
+
+    // Гастропротекция (п. 23.6)
+    if (isHBR || hasOAC || hasNSAID) {
+      recHTML += `<li><strong>Обязательная гастропротекция (п. 23.6 Пост. МЗ РБ № 44):</strong> При высоком риске кровотечений, приеме ОАК, НПВП/стероидов (а также при наличии ≥ 2 факторов: возраст &gt; 65 лет, диспепсия, ГЭРБ, инфекция <em>H. pylori</em>, употребление алкоголя) назначаются ИПП: <strong>пантопразол 40 мг/сут</strong> или <strong>рабепразол 20 мг/сут</strong>.</li>`;
+    }
+
+    recHTML += `</ul>`;
+
+    if (ischLevel === 'mod' && strategy === 'pci' && !hasOAC && !isHBR) {
+      recHTML += `<div class="note-box"><strong>Примечание:</strong> При умеренном риске назначение ривароксабана / продление ДАТТ возможно по рекомендациям ESC (класс IIb) решением консилиума (п. 4 Пост. МЗ РБ № 44).</div>`;
+    }
+
+    if (isBorderlineHBR) {
+      recHTML += `<div class="note-box"><strong>Примечание по пограничному статусу:</strong> Выбран только 1 малый критерий ARC-HBR. Формально порог высокого риска кровотечений не достигнут (нужен ≥ 1 большой или ≥ 2 малых), однако при наличии ишемического риска решение о длительности ДАТТ принимается консилиумом индивидуально.</div>`;
+    }
+
+    document.getElementById('recommendations').innerHTML = recHTML;
+  }
+
+  function resetAll() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.querySelector('input[name="strategy"][value="pci"]').checked = true;
+    calculateAll();
+  }
+
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', calculateAll);
+  });
+
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  calculateAll();
+</script>
+
+</body>
+</html>
